@@ -30,6 +30,13 @@ jobs:
         with:
           version: '1.6.0'
 
+      # The Adafruit core calls adafruit-nrfutil from PATH on Linux.
+      - name: Install Adafruit nRF Util
+        run: |
+          python3 -m venv "$RUNNER_TEMP/adafruit-nrfutil"
+          "$RUNNER_TEMP/adafruit-nrfutil/bin/python" -m pip install 'adafruit-nrfutil==0.5.3.post16'
+          echo "$RUNNER_TEMP/adafruit-nrfutil/bin" >> "$GITHUB_PATH"
+
       - name: Install board core and sensor libraries
         env:
           ADAFRUIT_BOARD_INDEX: https://adafruit.github.io/arduino-board-index/package_adafruit_index.json
